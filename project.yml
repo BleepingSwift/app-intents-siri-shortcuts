@@ -1,0 +1,21 @@
+name: AppIntentsSiriShortcuts
+options:
+  bundleIdPrefix: com.bleepingswift
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.2"
+  generateEmptyDirectories: true
+settings:
+  SWIFT_VERSION: "6.0"
+  SWIFT_STRICT_CONCURRENCY: complete
+targets:
+  AppIntentsSiriShortcuts:
+    type: framework
+    platform: iOS
+    sources:
+      - path: AppIntentsSiriShortcuts/Sources
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.bleepingswift.appintentssirishortcuts
+      GENERATE_INFOPLIST_FILE: true
