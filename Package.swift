@@ -24,6 +24,7 @@ let package = Package(
             ],
             sources: [
                 "CreateNoteIntent.swift",
+                "ListNotesIntent.swift",
                 "Note.swift",
                 "NoteList.swift",
                 "NoteStore.swift"

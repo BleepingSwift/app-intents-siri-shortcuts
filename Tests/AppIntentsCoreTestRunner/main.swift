@@ -30,6 +30,14 @@ struct AppIntentsCoreTestRunner {
             print("FAIL testNoteListQueryFiltersByIdentifiers: \(error)")
         }
 
+        do {
+            try await testListNotesIntentPerformsWithExistingNotes()
+            print("PASS testListNotesIntentPerformsWithExistingNotes")
+        } catch {
+            failures += 1
+            print("FAIL testListNotesIntentPerformsWithExistingNotes: \(error)")
+        }
+
         if failures == 0 {
             print("All AppIntentsCore tests passed.")
             exit(EXIT_SUCCESS)
@@ -89,6 +97,23 @@ struct AppIntentsCoreTestRunner {
 
         guard filteredIDs == Set(selectedIDs) else {
             throw TestError("Filtered IDs did not match requested IDs")
+        }
+    }
+
+    private static func testListNotesIntentPerformsWithExistingNotes() async throws {
+        let uniqueText = "List Intent Test \(UUID().uuidString)"
+
+        var createIntent = CreateNoteIntent()
+        createIntent.text = uniqueText
+        _ = try await createIntent.perform()
+
+        let listIntent = ListNotesIntent()
+        _ = try await listIntent.perform()
+
+        await MainActor.run {
+            if let created = NoteStore.shared.notes.first(where: { $0.text == uniqueText }) {
+                NoteStore.shared.delete(created)
+            }
         }
     }
 }
