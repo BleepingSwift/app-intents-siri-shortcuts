@@ -16,6 +16,19 @@ Sample code demonstrating Expose your app's features to Siri, Shortcuts, and Spo
 2. Run `xcodegen generate` (requires [XcodeGen](https://github.com/yonaskolb/XcodeGen))
 3. Open `AppIntentsSiriShortcuts.xcodeproj`
 4. Build and run
+## Testing App Intents Logic Without Xcode
+
+You can verify core App Intents behavior from the command line using the Swift Package test runner executable:
+
+1. Ensure Swift 6+ command line tools are installed
+2. Run:
+
+   `swift run --package-path /Users/kennyg/afc2d-arm64/app-intents-siri-shortcuts AppIntentsCoreTestRunner`
+
+This runs checks for:
+- `CreateNoteIntent.perform()` creating a note with expected text
+- `NoteListQuery.suggestedEntities()` returning all store lists
+- `NoteListQuery.entities(for:)` filtering lists by identifier
 
 ## What's Included
 
